@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const mysql = require('mysql2');
 const cors = require('cors');
@@ -8,10 +10,11 @@ app.use(express.json());
 
 // 連結資料庫
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '',      
-    database: 'teamsync_db'
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: process.env.DB_PORT
 });
 
 const dbQuery = (sql, params) => new Promise((resolve, reject) => {
@@ -257,4 +260,7 @@ app.delete("/api/groups/:id/members/:userId", async (req, res) => {
     try { await dbQuery("DELETE FROM Group_Members WHERE group_id = ? AND user_id = ?", [req.params.id, req.params.userId]); res.json({ success: true }); } catch(err) { res.status(500).json({error: err.message}); }
 });
 
-app.listen(3000, () => console.log('TeamSync API Server running on port 3000'));
+const PORT = process.env.PORT || 3000; 
+app.listen(PORT, () => {
+    console.log(`TeamSync API Server running on port ${PORT}`);
+});
