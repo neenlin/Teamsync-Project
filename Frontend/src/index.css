@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* 確保全域樣式 */
+body {
+  margin: 0;
+  background-color: #1e1f22; 
+  color: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+```
+
+### 步驟 2：確保 Tailwind 核心引擎已安裝
+有時候光安裝 `vite` 插件是不夠的，請在你的 `Frontend` 資料夾終端機再次執行這行指令，確保核心引擎存在：
+
+```bash
+npm install tailwindcss @tailwindcss/vite
